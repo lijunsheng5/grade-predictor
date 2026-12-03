@@ -70,10 +70,33 @@ def feature_b(student):
         print(f"2차 성적 +{up}점 -> 예상 최종 성적 {new_score:.1f}점 ({new_score - now:+.1f}점)")
 
 
+def feature_c(student):
+    """기능 C: 합격 판정과 목표 점수에 필요한 2차 성적"""
+    score = predict_score(student)
+    if score >= 12:
+        status = "안전"
+    elif score >= 10:
+        status = "주의 (합격선 10점에 가깝다)"
+    else:
+        status = "위험 (합격선 10점 미만)"
+    print(f"\n예상 최종 성적 {score:.1f}점 -> 합격 판정: {status}")
+
+    target = ask_int("목표 최종 성적 (1~20): ", 1, 20)
+    # 2차 성적을 0점부터 20점까지 올려 가며 목표를 처음 넘는 점수를 찾는다
+    for g2 in range(0, 21):
+        test_student = dict(student)
+        test_student["G2"] = g2
+        if predict_score(test_student) >= target:
+            print(f"목표 {target}점을 넘으려면 2차 성적이 약 {g2}점 이상이어야 한다.")
+            return
+    print(f"현재 조건에서는 2차 성적을 20점 받아도 목표 {target}점에 닿기 어렵다.")
+
+
 def show_menu():
     print("\n===== 학생 최종 성적 예측기 =====")
     print("1. 예상 최종 성적 계산")
     print("2. 2차 성적이 오르면?")
+    print("3. 합격 판정과 목표 점수 계산")
     print("0. 종료")
 
 
@@ -85,6 +108,8 @@ while True:
         feature_a(student)
     elif choice == "2":
         feature_b(student)
+    elif choice == "3":
+        feature_c(student)
     elif choice == "0":
         print("프로그램을 종료합니다.")
         break

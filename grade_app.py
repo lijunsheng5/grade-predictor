@@ -59,9 +59,21 @@ def feature_a(student):
     print(f"예상 등급: {get_grade(score)}")
 
 
+def feature_b(student):
+    """기능 B: 2차 성적이 오르면? (성적 향상 시뮬레이션)"""
+    now = predict_score(student)
+    print(f"\n현재 예상 최종 성적: {now:.1f}점 (2차 성적 {student['G2']}점 기준)")
+    for up in [1, 2, 3]:
+        new_student = dict(student)  # 원래 정보는 바꾸지 않고 복사해서 쓴다
+        new_student["G2"] = min(20, student["G2"] + up)
+        new_score = predict_score(new_student)
+        print(f"2차 성적 +{up}점 -> 예상 최종 성적 {new_score:.1f}점 ({new_score - now:+.1f}점)")
+
+
 def show_menu():
     print("\n===== 학생 최종 성적 예측기 =====")
     print("1. 예상 최종 성적 계산")
+    print("2. 2차 성적이 오르면?")
     print("0. 종료")
 
 
@@ -71,6 +83,8 @@ while True:
     choice = input("메뉴 번호: ")
     if choice == "1":
         feature_a(student)
+    elif choice == "2":
+        feature_b(student)
     elif choice == "0":
         print("프로그램을 종료합니다.")
         break
